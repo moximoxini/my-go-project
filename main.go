@@ -9,6 +9,7 @@ import (
     "strings"
     "sync"
     "time"
+	"os"
 )
 
 // 全局映射：短码 -> 长链接
@@ -41,8 +42,12 @@ func main() {
     http.HandleFunc("/create", createHandler)
     http.HandleFunc("/", redirectHandler)
 
-    fmt.Println("短链接服务启动，访问 http://localhost:8080")
-    log.Fatal(http.ListenAndServe(":8080", nil))
+    port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080"
+    }
+    fmt.Printf("服务启动在端口 %s\n", port)
+    log.Fatal(http.ListenAndServe(":"+port, nil)) 
 }
 
 // POST /create 创建短链接
